@@ -1,0 +1,267 @@
+# -*- coding: utf-8 -*-
+"""Unit 5: A Day at Work. Original lessons and exercises based on photographed book pages 80-92.
+Import render_unit5() in app.py when ready to enable this unit.
+"""
+import streamlit as st
+UNIT_5_TITLE = 'Unit 5: A Day at Work'
+LESSONS = [{'title': 'Different Jobs',
+  'summary': 'نتعرف على المهن والزي الذي يرتديه أصحابها، ثم نقرأ حوار المعلمة هالة والطلاب '
+             'عن وظائف المستقبل.',
+  'words': [{'en': 'doctor', 'ar': 'طبيب'},
+            {'en': 'nurse', 'ar': 'ممرضة'},
+            {'en': 'teacher', 'ar': 'معلم'},
+            {'en': 'engineer', 'ar': 'مهندس'},
+            {'en': 'firefighter', 'ar': 'رجل إطفاء'},
+            {'en': 'police officer', 'ar': 'ضابط شرطة'},
+            {'en': 'uniform', 'ar': 'زي رسمي'},
+            {'en': 'helmet', 'ar': 'خوذة'},
+            {'en': 'vest', 'ar': 'سترة'},
+            {'en': 'coat', 'ar': 'معطف'},
+            {'en': 'design', 'ar': 'يصمم'},
+            {'en': 'building', 'ar': 'مبنى'},
+            {'en': 'patient', 'ar': 'مريض'},
+            {'en': 'health', 'ar': 'صحة'},
+            {'en': 'save', 'ar': 'ينقذ'},
+            {'en': 'fire', 'ar': 'حريق'},
+            {'en': 'costume', 'ar': 'زي تنكري'},
+            {'en': 'grow up', 'ar': 'يكبر'}],
+  'questions': [{'q': 'Who designs buildings?',
+                 'options': ['Engineer', 'Nurse', 'Doctor'],
+                 'answer': 'Engineer',
+                 'note': 'المهندس يصمم المباني.'},
+                {'q': 'Who helps sick people?',
+                 'options': ['Doctor', 'Engineer', 'Photographer'],
+                 'answer': 'Doctor',
+                 'note': 'الطبيب يساعد المرضى.'},
+                {'q': 'A firefighter wears a ___.',
+                 'options': ['helmet', 'crown', 'dress'],
+                 'answer': 'helmet',
+                 'note': 'يرتدي رجل الإطفاء خوذة للحماية.'},
+                {'q': 'A nurse helps ___.',
+                 'options': ['patients', 'buildings', 'cars'],
+                 'answer': 'patients',
+                 'note': 'الممرضة تساعد المرضى والأطباء.'},
+                {'q': 'Who protects people?',
+                 'options': ['Police officer', 'Carpenter', 'Mentor'],
+                 'answer': 'Police officer',
+                 'note': 'الشرطة تحمي الناس.'}],
+  'writing': 'اكتب أربع جمل عن وظيفة تحبها، واذكر الملابس والأعمال التي يؤديها صاحبها.'},
+ {'title': 'Jobs I Love!',
+  'summary': 'النص يقدم أربع وظائف غير تقليدية: المرشدة نهى، ومصور الحياة البرية عمرو، '
+             'ومؤدية العرائس سلمى، وممثل الأداء الصوتي عادل.',
+  'words': [{'en': 'mentor', 'ar': 'مرشد'},
+            {'en': 'shy', 'ar': 'خجول'},
+            {'en': 'brave', 'ar': 'شجاع'},
+            {'en': 'wildlife photographer', 'ar': 'مصور حياة برية'},
+            {'en': 'wild animals', 'ar': 'حيوانات برية'},
+            {'en': 'faraway', 'ar': 'بعيد'},
+            {'en': 'puppets', 'ar': 'عرائس'},
+            {'en': 'show', 'ar': 'عرض'},
+            {'en': 'voice-over actor', 'ar': 'ممثل أداء صوتي'},
+            {'en': 'cartoon', 'ar': 'رسوم متحركة'},
+            {'en': 'character', 'ar': 'شخصية'},
+            {'en': 'exciting', 'ar': 'مثير'},
+            {'en': 'dangerous', 'ar': 'خطير'},
+            {'en': 'interesting', 'ar': 'مثير للاهتمام'},
+            {'en': 'smile', 'ar': 'ابتسامة'},
+            {'en': 'laugh', 'ar': 'ضحك'}],
+  'questions': [{'q': 'Noha helps ___ students.',
+                 'options': ['shy', 'angry', 'absent'],
+                 'answer': 'shy',
+                 'note': 'نهى تساعد الطلاب الخجولين.'},
+                {'q': 'Amr takes photos of ___.',
+                 'options': ['wild animals', 'cars', 'buildings'],
+                 'answer': 'wild animals',
+                 'note': 'عمرو يصور الحيوانات البرية.'},
+                {'q': 'Salma works with ___.',
+                 'options': ['puppets', 'planes', 'trucks'],
+                 'answer': 'puppets',
+                 'note': 'سلمى تقدم عروض العرائس.'},
+                {'q': 'Adel records ___ for cartoons.',
+                 'options': ['voices', 'photos', 'maps'],
+                 'answer': 'voices',
+                 'note': 'عادل ممثل أداء صوتي.'},
+                {'q': 'The superlative of big is ___.',
+                 'options': ['biggest', 'bigger', 'bigest'],
+                 'answer': 'biggest',
+                 'note': 'نضاعف g ثم نضيف est.'}],
+  'writing': 'اكتب عن وظيفة غير تقليدية تحبها، ولماذا تعجبك.'},
+ {'title': 'Story Time: The Last House',
+  'summary': 'ملخص أصلي: سامي نجار ماهر طلب منه الملك بناء بيت أخير. استخدم مواد ضعيفة ولم '
+             'يهتم بالتفاصيل، ثم عرف أن البيت هدية له. ندم وأصلحه، وتعلم أهمية إتقان العمل.',
+  'words': [{'en': 'carpenter', 'ar': 'نجار'},
+            {'en': 'skilled', 'ar': 'ماهر'},
+            {'en': 'furniture', 'ar': 'أثاث'},
+            {'en': 'wooden', 'ar': 'خشبي'},
+            {'en': 'chair', 'ar': 'كرسي'},
+            {'en': 'table', 'ar': 'طاولة'},
+            {'en': 'retire', 'ar': 'يتقاعد'},
+            {'en': 'king', 'ar': 'ملك'},
+            {'en': 'request', 'ar': 'طلب'},
+            {'en': 'gift', 'ar': 'هدية'},
+            {'en': 'weak', 'ar': 'ضعيف'},
+            {'en': 'windows', 'ar': 'نوافذ'},
+            {'en': 'doors', 'ar': 'أبواب'},
+            {'en': 'crooked', 'ar': 'معوج'},
+            {'en': 'keys', 'ar': 'مفاتيح'},
+            {'en': 'regret', 'ar': 'ندم'},
+            {'en': 'carelessly', 'ar': 'بإهمال'},
+            {'en': 'repair', 'ar': 'يصلح'},
+            {'en': 'board', 'ar': 'لوح خشب'},
+            {'en': 'nail', 'ar': 'مسمار'},
+            {'en': 'hammer', 'ar': 'يطرق بمطرقة'}],
+  'questions': [{'q': 'What was Sami’s job?',
+                 'options': ['Carpenter', 'Doctor', 'Teacher'],
+                 'answer': 'Carpenter',
+                 'note': 'سامي نجار.'},
+                {'q': 'What did the king ask him to build?',
+                 'options': ['One last house', 'A school', 'A boat'],
+                 'answer': 'One last house',
+                 'note': 'طلب منه بناء بيت أخير.'},
+                {'q': 'Sami used ___ wood.',
+                 'options': ['weak', 'strong', 'new'],
+                 'answer': 'weak',
+                 'note': 'استخدم خشبًا ضعيفًا.'},
+                {'q': 'Who received the house?',
+                 'options': ['Sami', 'The king', 'A teacher'],
+                 'answer': 'Sami',
+                 'note': 'البيت كان هدية لسامي.'},
+                {'q': 'What did Sami learn?',
+                 'options': ['Always do your best', 'Never work', 'Avoid helping'],
+                 'answer': 'Always do your best',
+                 'note': 'العبرة هي إتقان العمل.'}],
+  'writing': 'اكتب نهاية مختلفة للقصة في 4 جمل.'},
+ {'title': 'Writing: Non-Fiction',
+  'summary': 'النص المعلوماتي يقدم حقائق حقيقية عن وظيفة رجل الإطفاء. نبدأ بجملة تعريفية، ثم '
+             'تفاصيل وصفات مناسبة، وننهي بجملة ختامية.',
+  'words': [{'en': 'non-fiction', 'ar': 'نص معلوماتي حقيقي'},
+            {'en': 'introduction', 'ar': 'مقدمة'},
+            {'en': 'details', 'ar': 'تفاصيل'},
+            {'en': 'closing sentence', 'ar': 'جملة ختامية'},
+            {'en': 'fire station', 'ar': 'محطة إطفاء'},
+            {'en': 'protective uniform', 'ar': 'زي واقٍ'},
+            {'en': 'equipment', 'ar': 'معدات'},
+            {'en': 'fire truck', 'ar': 'سيارة إطفاء'},
+            {'en': 'alarm', 'ar': 'إنذار'},
+            {'en': 'water hose', 'ar': 'خرطوم مياه'},
+            {'en': 'ladder', 'ar': 'سلم'},
+            {'en': 'oxygen tank', 'ar': 'أسطوانة أكسجين'},
+            {'en': 'danger', 'ar': 'خطر'},
+            {'en': 'saving lives', 'ar': 'إنقاذ الأرواح'},
+            {'en': 'proud', 'ar': 'فخور'}],
+  'questions': [{'q': 'Non-fiction should use ___ information.',
+                 'options': ['true', 'invented', 'magical'],
+                 'answer': 'true',
+                 'note': 'النص المعلوماتي يقدم حقائق.'},
+                {'q': 'A firefighter works at a ___.',
+                 'options': ['fire station', 'library', 'museum'],
+                 'answer': 'fire station',
+                 'note': 'محطة الإطفاء مكان عمله.'},
+                {'q': 'Which tool helps reach high places?',
+                 'options': ['Ladder', 'Pen', 'Spoon'],
+                 'answer': 'Ladder',
+                 'note': 'السلم يساعد في الوصول للأماكن العالية.'},
+                {'q': 'Which is a good ending?',
+                 'options': ['This job helps our community.',
+                             'Once upon a time...',
+                             'My magic dragon flies.'],
+                 'answer': 'This job helps our community.',
+                 'note': 'الخاتمة تلخص أهمية الوظيفة.'}],
+  'writing': 'اكتب فقرة معلوماتية عن المعلم: مقدمة، ثلاث حقائق، صفات، وخاتمة.'},
+ {'title': 'Think and Create: Origami Art',
+  'summary': 'الأوريجامي فن طي الورق. يختار الطالب وظيفة ويصنع زيها بالورق، ثم يصف خطوات '
+             'العمل ويعطي زميله ملاحظات بناءة.',
+  'words': [{'en': 'origami', 'ar': 'فن طي الورق'},
+            {'en': 'fold', 'ar': 'يطوي'},
+            {'en': 'colored paper', 'ar': 'ورق ملون'},
+            {'en': 'scissors', 'ar': 'مقص'},
+            {'en': 'markers', 'ar': 'أقلام تلوين'},
+            {'en': 'glue', 'ar': 'صمغ'},
+            {'en': 'ruler', 'ar': 'مسطرة'},
+            {'en': 'uniform', 'ar': 'زي رسمي'},
+            {'en': 'instructions', 'ar': 'تعليمات'},
+            {'en': 'decoration', 'ar': 'زينة'},
+            {'en': 'feedback', 'ar': 'ملاحظات'},
+            {'en': 'shape', 'ar': 'شكل'},
+            {'en': 'create', 'ar': 'يصنع'}],
+  'questions': [{'q': 'Origami uses ___.',
+                 'options': ['paper', 'metal', 'glass'],
+                 'answer': 'paper',
+                 'note': 'الأوريجامي فن طي الورق.'},
+                {'q': 'We use ___ to cut paper.',
+                 'options': ['scissors', 'glue', 'ruler'],
+                 'answer': 'scissors',
+                 'note': 'المقص للقص.'},
+                {'q': 'We use ___ to stick paper.',
+                 'options': ['glue', 'markers', 'water'],
+                 'answer': 'glue',
+                 'note': 'الصمغ للصق.'},
+                {'q': 'We can give our partner ___.',
+                 'options': ['feedback', 'a test score only', 'a fine'],
+                 'answer': 'feedback',
+                 'note': 'نقدم ملاحظات بناءة.'}],
+  'writing': 'اكتب خطوات عمل زي ممرضة من الورق باستخدام First, Then, Finally.'}]
+SUPERLATIVE_RULES = [
+ ('Add -est','tall → the tallest','The tallest tree is in the park.'),
+ ('Double final consonant','big → the biggest','This is the biggest lion.'),
+ ('Adjective ends in -e','nice → the nicest','She is the nicest friend.'),
+ ('Consonant + y','happy → the happiest','Nora is the happiest girl.')]
+PHONICS = [('cube','مكعب'),('slide','زحليقة'),('stone','حجر'),('gate','بوابة'),('face','وجه'),('rope','حبل'),('flute','ناي'),('nine','تسعة')]
+
+def render_unit5():
+    st.header(UNIT_5_TITLE)
+    st.caption('شرح وتدريبات إضافية مبنية على صور كتاب المدرسة. هذه ليست نسخة حرفية من الكتاب.')
+    names=[x['title'] for x in LESSONS]
+    choice=st.selectbox('اختاري درس الوحدة الخامسة',names,key='u5_lesson')
+    idx=names.index(choice)
+    lesson=LESSONS[idx]
+    tabs=st.tabs(['🔤 شرائح الكلمات','📖 شرح الدرس','🎓 الجرامر','🔊 النطق','🎈 الأسئلة','✍️ الكتابة'])
+    with tabs[0]:
+        n=st.slider('الكلمة',1,len(lesson['words']),1,key=f'u5_slide_{idx}')-1
+        word=lesson['words'][n]
+        st.markdown(f"### {word['en']}")
+        st.success(word['ar'])
+        st.caption(f"{n+1} / {len(lesson['words'])}")
+    with tabs[1]:
+        st.info(lesson['summary'])
+        if idx==2:st.success('العبرة: اعمل بإتقان حتى لو لم يراقبك أحد.')
+    with tabs[2]:
+        st.markdown('### Superlative Adjectives | صفات التفضيل')
+        st.write('نستخدم the + صيغة التفضيل للتعبير عن أعلى درجة داخل مجموعة.')
+        for title,rule,example in SUPERLATIVE_RULES:
+            with st.expander(title):
+                st.markdown(f'**{rule}**')
+                st.info(example)
+        st.caption('تظهر القاعدة في درس Jobs I Love!، وهنا متاحة للمراجعة من كل درس.')
+    with tabs[3]:
+        st.markdown('### Silent e | الحرف e الصامت')
+        st.info('في كثير من الكلمات تجعل e النهائية صوت الحرف المتحرك السابق طويلًا، مثل rope وslide.')
+        st.write(' • '.join(w for w,_ in PHONICS))
+        st.caption('النطق الصوتي الآلي لم يضف بعد.')
+    with tabs[4]:
+        for i,q in enumerate(lesson['questions']):
+            st.markdown(f"**{i+1}. {q['q']}**")
+            answer=st.radio('اختاري الإجابة',q['options'],index=None,key=f'u5_q_{idx}_{i}',label_visibility='collapsed')
+            if st.button('تصحيح',key=f'u5_check_{idx}_{i}'):
+                if answer is None:st.warning('اختاري إجابة أولًا')
+                elif answer==q['answer']:st.success('🎈 ممتاز! إجابة صحيحة')
+                else:
+                    st.error('💥 إجابة غير صحيحة، حاولي تاني')
+                    st.info(f"الإجابة الصحيحة: {q['answer']} | {q['note']}")
+    with tabs[5]:
+        st.info(lesson['writing'])
+        st.text_area('اكتبي محاولتك بالإنجليزية',key=f'u5_write_{idx}')
+        st.caption('هذه مساحة كتابة؛ التصحيح الذكي يُفعّل بشكل مستقل.')
+    st.divider()
+    with st.expander('🏆 امتحان شامل للوحدة الخامسة'):
+        exam=[('The superlative of happy is ...',['happiest','happier','happyest'],'happiest','y تصبح i ثم est.'),('Who designs buildings?',['Engineer','Nurse','Firefighter'],'Engineer','المهندس يصمم المباني.'),('Sami learned to ...',['do his best','stop caring','use weak wood'],'do his best','الدرس المستفاد هو الإتقان.'),('Which word has a silent e?',['rope','run','hat'],'rope','e النهائية صامتة.'),('A non-fiction text includes ...',['true facts','magic spells','invented events'],'true facts','يقدم حقائق.')]
+        with st.form('u5_exam_form'):
+            answers=[st.radio(q,options,index=None,key=f'u5_exam_{i}') for i,(q,options,correct,note) in enumerate(exam)]
+            submitted=st.form_submit_button('صححي الامتحان')
+        if submitted:
+            score=sum(a==q[2] for a,q in zip(answers,exam))
+            st.metric('درجتك',f'{score} / {len(exam)}')
+            for i,(a,q) in enumerate(zip(answers,exam),1):
+                if a!=q[2]:st.info(f"السؤال {i}: {q[2]} | {q[3]}")
+            if score==len(exam):st.balloons()
+
