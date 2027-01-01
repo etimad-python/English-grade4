@@ -7,7 +7,7 @@ import streamlit as st
 
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 MAX_TEXT_CHARS = 3000
-MODEL = "gemini-2.5-flash"
+MODEL = 'gemini-3.8-flash'
 logger = logging.getLogger(__name__)
 
 def _api_key():
