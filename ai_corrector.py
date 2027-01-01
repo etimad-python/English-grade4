@@ -4,6 +4,8 @@ import re
 import streamlit as st
 
 REPLACEMENTS = {
+    "mi": ("my", "ضمير الملكية my يُكتب بحرف y"),
+    "mii": ("my", "ضمير الملكية my"),
     "fiv": ("five", "تهجئة five"),
     "wiwh": ("with", "تهجئة كلمة with"),
     "senc": ("senses", "الكتابة الصحيحة لكلمة senses"),
