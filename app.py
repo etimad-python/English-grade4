@@ -1,68 +1,117 @@
+# -*- coding: utf-8 -*-
+"""Glossary of Words and Phrases: transcribed from visible textbook pages; Arabic translations added."""
 import streamlit as st
-from unit_01 import UNIT
-from unit_02 import LESSONS as UNIT2_LESSONS, GRAMMAR, UNIT_2_TITLE
-from unit_03 import render_unit3
-from unit_04 import render_unit4
-from grammar import show_grammar
-from exams import show_exam
-from paragraph import show_paragraph
-from ai_corrector import show_corrector
-from subscriptions import sidebar
+GROUPS = {'Action Words': [('run', 'يجري'),
+                  ('draw', 'يرسم'),
+                  ('plant', 'يزرع'),
+                  ('exercise', 'يمارس الرياضة'),
+                  ('clean', 'ينظف'),
+                  ('announce', 'يعلن')],
+ 'Animals': [('giraffe', 'زرافة'),
+             ('elephant', 'فيل'),
+             ('monkey', 'قرد'),
+             ('zebra', 'حمار وحشي'),
+             ('fox', 'ثعلب'),
+             ('lion', 'أسد'),
+             ('endangered', 'مهدد بالانقراض'),
+             ('hunt', 'يصطاد')],
+ 'Community & Culture': [('neighbor', 'جار'),
+                         ('trash', 'قمامة'),
+                         ('trees', 'أشجار'),
+                         ('street', 'شارع'),
+                         ('factory', 'مصنع'),
+                         ('flag', 'علم'),
+                         ('tradition', 'تقليد'),
+                         ('festival', 'مهرجان')],
+ 'Healthy Habits': [('vegetable', 'خضار'), ('exercise', 'رياضة'), ('sleep', 'نوم')],
+ 'Jobs': [('doctor', 'طبيب'),
+          ('engineer', 'مهندس'),
+          ('nurse', 'ممرضة'),
+          ('teacher', 'معلم'),
+          ('firefighter', 'رجل إطفاء'),
+          ('police officer', 'ضابط شرطة'),
+          ('carpenter', 'نجار'),
+          ('wildlife photographer', 'مصور الحياة البرية'),
+          ('voice-over actor', 'ممثل أداء صوتي')],
+ 'Numbers & Objects': [('hundred', 'مئة'),
+                       ('billion', 'مليار'),
+                       ('gift', 'هدية'),
+                       ('uniform', 'زي موحد'),
+                       ('furniture', 'أثاث')],
+ 'Phonics': [('plane', 'طائرة'),
+             ('plate', 'طبق'),
+             ('feed', 'يطعم'),
+             ('home', 'منزل'),
+             ('rope', 'حبل'),
+             ('hat', 'قبعة'),
+             ('pen', 'قلم'),
+             ('pot', 'قدر'),
+             ('bat', 'خفاش / مضرب'),
+             ('pan', 'مقلاة')],
+ 'Places': [('school', 'مدرسة'),
+            ('library', 'مكتبة'),
+            ('hospital', 'مستشفى'),
+            ('bazaar', 'سوق'),
+            ('Siwa Oasis', 'واحة سيوة'),
+            ('Cairo Tower', 'برج القاهرة'),
+            ('pyramids', 'أهرامات')],
+ 'Prepositions': [('in', 'في'),
+                  ('on', 'على'),
+                  ('behind', 'خلف'),
+                  ('in front of', 'أمام'),
+                  ('next to', 'بجوار'),
+                  ('between', 'بين')],
+ 'Story & Writing': [('setting', 'زمان ومكان القصة'),
+                     ('characters', 'شخصيات'),
+                     ('plot', 'أحداث القصة'),
+                     ('first', 'أولًا'),
+                     ('then', 'ثم'),
+                     ('after that', 'بعد ذلك'),
+                     ('finally', 'أخيرًا'),
+                     ('sign', 'يوقّع'),
+                     ('title', 'عنوان'),
+                     ('date', 'تاريخ'),
+                     ('writer’s name', 'اسم الكاتب'),
+                     ('heading', 'عنوان رئيسي'),
+                     ('sub-heading', 'عنوان فرعي'),
+                     ('call to action', 'دعوة لاتخاذ إجراء')],
+ 'Tools & Visual Literacy': [('ladder', 'سلم'),
+                             ('water hose', 'خرطوم مياه'),
+                             ('tools', 'أدوات'),
+                             ('blog', 'مدونة')]}
 
-st.set_page_config(page_title='منصة الأستاذة اعتماد السيد أحمد متولي', page_icon='🇬🇧', layout='wide')
-st.markdown('<style>.stApp{background:#f4f9ff;color:#172b4d}h1,h2,h3,p,label{color:#172b4d!important}</style>', unsafe_allow_html=True)
-st.title('🇬🇧 منصة الأستاذة اعتماد السيد أحمد متولي')
-st.caption('الصف الرابع الابتدائي | اللغة الإنجليزية | الترم الأول 2026/2027')
-st.info('📞 الاشتراك والمحفظة: 01227125491 | نسخة تعليمية قيد الإعداد')
-sidebar()
-tabs = st.tabs(['📚 الوحدات', '📘 الجرامر', '📝 الاختبارات', '✍️ البراجراف', '📸 المصحح الذكي'])
-with tabs[0]:
-    selected = st.selectbox('اختاري الوحدة', ['Unit 1: The Five Senses', 'Unit 2: My Community', 'Unit 3: Animals in Our World', 'Unit 4: Egypt, My Homeland'])
-    if selected.startswith('Unit 4'):
-        render_unit4()
-    elif selected.startswith('Unit 3'):
-        render_unit3()
-    elif selected.startswith('Unit 2'):
-        st.header(UNIT_2_TITLE)
-        names = [lesson['title'] for lesson in UNIT2_LESSONS]
-        index = names.index(st.selectbox('اختاري الدرس', names))
-        lesson = UNIT2_LESSONS[index]
-        st.info(lesson['summary'])
-        for line in lesson.get('teaching', []):
-            st.write(line)
-        for word in lesson['words']:
-            st.markdown(f"**{word['en']}** : {word['ar']}")
-        for i, q in enumerate(lesson['questions']):
-            answer = st.radio(q['q'], q['options'], index=None, key=f'u2_{index}_{i}')
-            if st.button('تصحيح', key=f'c2_{index}_{i}'):
-                if answer is None:
-                    st.warning('اختاري إجابة')
-                elif answer == q['answer']:
-                    st.success('🎈 ممتاز!')
-                else:
-                    st.error('💥 حاولي مرة ثانية')
-                    st.info(f"{q['answer']} | {q['note']}")
-        st.text_area('تدريب الكتابة', key=f'u2_write_{index}')
-    else:
-        st.header(UNIT['title'])
-        for word in UNIT['words']:
-            st.markdown(f"**{word['en']}** : {word['ar']}")
-        for i, q in enumerate(UNIT['questions']):
-            answer = st.radio(q['q'], q['options'], index=None, key=f'u1_{i}')
-            if st.button('تصحيح', key=f'c1_{i}'):
-                if answer is None:
-                    st.warning('اختاري إجابة')
-                elif answer == q['answer']:
-                    st.success('🎈 ممتاز!')
-                else:
-                    st.error('💥 حاولي مرة ثانية')
-                    st.info(f"{q['answer']} | {q['note']}")
-with tabs[1]:
-    show_grammar()
-with tabs[2]:
-    show_exam()
-with tabs[3]:
-    show_paragraph()
-with tabs[4]:
-    show_corrector()
+def render():
+    st.title('📚 Glossary | قاموس الإنجليزي رابعة ابتدائي')
+    st.caption('الكلمات الظاهرة في صفحات القاموس المرسلة فقط؛ لا يشمل الأجزاء المقطوعة من الصور.')
+    category=st.selectbox('اختر مجموعة الكلمات',list(GROUPS))
+    words=GROUPS[category]
+    st.write(f'عدد الكلمات في المجموعة: {len(words)}')
+    index=st.slider('بطاقة رقم',1,len(words),1,key='gloss_card')-1
+    st.info(f'### {words[index][0]}\n**{words[index][1]}**')
+    with st.expander('عرض المجموعة كاملة'):
+        st.table([{'English':en,'العربية':ar} for en,ar in words])
+    st.subheader('🎯 اختبر نفسك')
+    with st.form('gloss_quiz_'+category.replace(' ','_')):
+        responses=[]
+        for i,(en,ar) in enumerate(words[:min(8,len(words))]):
+            distractors=[x[1] for x in words if x[1]!=ar][:2]
+            choices=sorted([ar]+distractors)
+            responses.append(st.radio(f'{i+1}. معنى {en}؟',choices,index=None,key=f'g_{category}_{i}'))
+        submitted=st.form_submit_button('✅ تصحيح')
+    if submitted:
+        if any(v is None for v in responses): st.warning('جاوب على كل الأسئلة.')
+        else:
+            score=sum(v==words[i][1] for i,v in enumerate(responses))
+            st.success(f'درجتك: {score} / {len(responses)}')
+            st.progress(score/len(responses))
+            for i,v in enumerate(responses):
+                if v!=words[i][1]: st.write(f'❌ {words[i][0]} = {words[i][1]}')
+            if score==len(responses): st.balloons()
+
+def show(): render()
+def main(): render()
+def app(): render()
+if __name__=='__main__':
+    st.set_page_config(page_title='Grade 4 Glossary',page_icon='📚')
+    render()
 
